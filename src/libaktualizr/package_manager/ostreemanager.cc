@@ -198,8 +198,10 @@ data::InstallationResult OstreeManager::install(const Uptane::Target &target) co
     return install_res;
   }
 
-  std::string args_content =
-      std::string(ostree_bootconfig_parser_get(ostree_deployment_get_bootconfig(merge_deployment.get()), "options"));
+  // A deployment booted from a UKI with an embedded command line can have no options at all.
+  const char *options =
+      ostree_bootconfig_parser_get(ostree_deployment_get_bootconfig(merge_deployment.get()), "options");
+  std::string args_content = options != nullptr ? options : "";
   std::vector<std::string> args_vector;
   // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks)
   boost::split(args_vector, args_content, boost::is_any_of(" "));
