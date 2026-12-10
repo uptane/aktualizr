@@ -9,7 +9,7 @@ sed -i "s:^directories\\.tokendir = .*$:directories.tokendir = ${TOKEN_DIR}:" "$
 mkdir -p "${TOKEN_DIR}"
 
 softhsm2-util --init-token --slot 0 --label "Virtual token" --pin 1234 --so-pin 1234
-SLOT=$(softhsm2-util --show-slots | grep -m 1 -oP 'Slot \K[0-9]+')
+SLOT=$(grep -m 1 -oP 'Slot \K[0-9]+' <<< "$(softhsm2-util --show-slots)")
 echo "Initialized token in slot: $SLOT"
 
 openssl x509 -outform der -in "${CERTS_DIR}/client.pem" -out "${CERTS_DIR}/client.der"

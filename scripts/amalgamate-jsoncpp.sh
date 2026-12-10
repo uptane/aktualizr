@@ -18,4 +18,4 @@ if [ -d "$DSTDIR" ]; then
     rm -rf "$DSTDIR"
 fi
 
-cp -r "$TMPDIR" "$DSTDIR"
+cp -R "$TMPDIR" "$DSTDIR"
