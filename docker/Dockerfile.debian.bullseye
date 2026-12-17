@@ -3,6 +3,13 @@ LABEL Description="Aktualizr CI image using Debian Bullseye (oldstable)"
 
 ENV DEBIAN_FRONTEND noninteractive
 
+# Bullseye is EOL and its packages are gone from deb.debian.org.
+RUN printf '%s\n' \
+  'deb http://archive.debian.org/debian bullseye main' \
+  'deb http://archive.debian.org/debian bullseye-updates main' \
+  'deb http://archive.debian.org/debian-security bullseye-security main' \
+  > /etc/apt/sources.list
+
 RUN apt-get update && apt-get -y install --no-install-suggests --no-install-recommends debian-archive-keyring
 
 
